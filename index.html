@@ -71,6 +71,7 @@ h1,h2,h3{font-family:var(--font-title);font-weight:400;color:var(--main-dark)}
 .venue-icon{font-size:2rem;color:var(--main-dark);margin-bottom:15px}
 .venue-type{font-family:var(--font-sans);font-size:.75rem;letter-spacing:3px;color:var(--gold);margin-bottom:5px;font-weight:600}
 .venue-name{font-size:1.8rem;margin-bottom:10px}
+.venue-address{font-size:.9rem;margin-bottom:12px;font-style:italic;line-height:1.5}
 .venue-time{font-family:var(--font-sans);font-weight:500;font-size:1.1rem;margin-bottom:20px}
 .venue-img-wrapper{width:100%;height:200px;overflow:hidden;margin-bottom:15px}
 .venue-img{width:100%;height:100%;object-fit:cover}
@@ -199,22 +200,23 @@ h2:not(.dress-code-main),.names-container .name,.save-date-date{background:linea
     <div class="venue-card anim-el fade-in-up">
       <i class="fa-solid fa-church venue-icon"></i>
       <p class="venue-type">CEREMONIA RELIGIOSA</p>
-      <h3 class="venue-name">Pie de Gallo, Santa Rosa Jáuregui</h3>
+      <h3 class="venue-name">Rectoría de San Pedro y San Pablo</h3>
+      <p class="venue-address">Pie de Gallo, Santa Rosa Jáuregui,<br>Querétaro</p>
       <p class="venue-time">3:00 P.M.</p>
       <div class="map-iframe-container">
-        <iframe src="https://www.google.com/maps?q=Pie+de+Gallo+Santa+Rosa+Jauregui+Queretaro&output=embed" allowfullscreen loading="lazy"></iframe>
+        <iframe src="https://www.google.com/maps?q=Rectoria+de+San+Pedro+y+San+Pablo+Pie+de+Gallo+Santa+Rosa+Jauregui+Queretaro&output=embed" allowfullscreen loading="lazy"></iframe>
       </div>
       <a href="https://share.google/qSvxaYSti28N69iuZ" target="_blank" class="btn" style="width:100%"><i class="fa-solid fa-location-dot"></i> UBICACIÓN EXACTA</a>
     </div>
 
     <div class="venue-card anim-el fade-in-up" style="margin-top:25px">
       <i class="fa-solid fa-champagne-glasses venue-icon"></i>
-      <p class="venue-type">CELEBRACIÓN</p>
-      <h3 class="venue-name">Salón Quinta el Rey</h3>
-      <p style="font-size:.9rem;margin-bottom:10px;font-style:italic">Buenavista, Querétaro</p>
+      <p class="venue-type">RECEPCIÓN</p>
+      <h3 class="venue-name">Salón Quinta El Rey</h3>
+      <p class="venue-address">San José Buenavista, Santa Rosa Jáuregui,<br>Querétaro</p>
       <p class="venue-time">5:00 P.M.</p>
       <div class="map-iframe-container">
-        <iframe src="https://www.google.com/maps?q=Salon+Quinta+el+Rey+Buenavista+Queretaro&output=embed" allowfullscreen loading="lazy"></iframe>
+        <iframe src="https://www.google.com/maps?q=Salon+Quinta+El+Rey+San+Jose+Buenavista+Santa+Rosa+Jauregui+Queretaro&output=embed" allowfullscreen loading="lazy"></iframe>
       </div>
       <a href="https://share.google/JjVQljfX32OG7c3RU" target="_blank" class="btn" style="width:100%"><i class="fa-solid fa-location-dot"></i> UBICACIÓN EXACTA</a>
     </div>
@@ -407,7 +409,7 @@ function sendWishes(){
 
 function downloadICS(){
   // 3:00 PM hora centro (UTC-6) = 21:00Z
-  const cal=`BEGIN:VCALENDAR\nVERSION:2.0\nPRODID:-//Boda Abraham y Eli//ES\nBEGIN:VEVENT\nDTSTART:20270731T210000Z\nDTEND:20270801T060000Z\nSUMMARY:Boda de Abraham y Eli\nLOCATION:Pie de Gallo\\, Santa Rosa Jáuregui\nDESCRIPTION:¡Acompáñanos a celebrar nuestra boda! Recepción a las 5:00 PM en Salón Quinta el Rey\\, Buenavista\\, Querétaro.\nEND:VEVENT\nEND:VCALENDAR`;
+  const cal=`BEGIN:VCALENDAR\nVERSION:2.0\nPRODID:-//Boda Abraham y Eli//ES\nBEGIN:VEVENT\nDTSTART:20270731T210000Z\nDTEND:20270801T060000Z\nSUMMARY:Boda de Abraham y Eli\nLOCATION:Rectoría de San Pedro y San Pablo\\, Pie de Gallo\\, Santa Rosa Jáuregui\\, Querétaro\nDESCRIPTION:¡Acompáñanos a celebrar nuestra boda! Ceremonia a las 3:00 PM en la Rectoría de San Pedro y San Pablo. Recepción a las 5:00 PM en Salón Quinta El Rey\\, San José Buenavista\\, Santa Rosa Jáuregui\\, Querétaro.\nEND:VEVENT\nEND:VCALENDAR`;
   const url=URL.createObjectURL(new Blob([cal],{type:'text/calendar;charset=utf-8'}));
   const a=document.createElement('a');a.href=url;a.download='Boda_Abraham_y_Eli.ics';
   document.body.appendChild(a);a.click();document.body.removeChild(a);
